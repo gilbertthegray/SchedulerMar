@@ -18,42 +18,90 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
+/* ── Base ── */
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
-    color: #1a2236;
 }
-
-/* ── White background ── */
 .stApp { background: #f5f7fa; color: #1a2236; }
 
-/* Force dark text everywhere on white bg */
-.stApp p, .stApp span, .stApp div, .stApp label,
-.stApp li, .stApp td, .stApp th {
+/* ── Main content text — dark on white, scoped away from sidebar ── */
+.main p, .main span, .main div, .main label,
+.main li, .main td, .main th, .main code {
     color: #1a2236;
 }
 
-/* ── Sidebar ── */
+/* ── Sidebar — keep everything light on dark navy ── */
 [data-testid="stSidebar"] {
     background: #1a2236 !important;
-    border-right: 1px solid #e0e6f0;
+    border-right: 1px solid #2e3f5c;
 }
-[data-testid="stSidebar"] * { color: #c8d4e8 !important; }
+/* Every element inside sidebar gets light text */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] div,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] li,
+[data-testid="stSidebar"] a,
+[data-testid="stSidebar"] button {
+    color: #c8d4e8 !important;
+}
+[data-testid="stSidebar"] hr { border-color: #2e3f5c !important; }
 [data-testid="stSidebar"] .stRadio label {
     font-size: 0.85rem !important;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: #c8d4e8 !important;
 }
-[data-testid="stSidebar"] hr { border-color: #2e3f5c !important; }
 
-/* ── Headers ── */
-h1, h2, h3, h4, h5, h6 {
+/* ── Headers (main area only) ── */
+.main h1, .main h2, .main h3, .main h4, .main h5, .main h6 {
     font-family: 'Space Mono', monospace !important;
     color: #0d1a2e !important;
 }
 
-/* ── Streamlit native text elements ── */
-.stMarkdown, .stMarkdown p, .stMarkdown span,
-.stMarkdown li, .stMarkdown strong, .stMarkdown em {
+/* ── Streamlit markdown ── */
+.stMarkdown p, .stMarkdown span, .stMarkdown li,
+.stMarkdown strong, .stMarkdown em, .stMarkdown code {
+    color: #1a2236 !important;
+}
+
+/* ── Input placeholder text ── */
+::placeholder { color: #7a93b8 !important; opacity: 1 !important; }
+::-webkit-input-placeholder { color: #7a93b8 !important; }
+::-moz-placeholder { color: #7a93b8 !important; }
+
+/* ── Input fields ── */
+.stTextInput input, .stNumberInput input, .stTextArea textarea,
+.stDateInput input {
+    background: #ffffff !important;
+    border: 1px solid #b0c4de !important;
+    color: #1a2236 !important;
+    border-radius: 6px;
+}
+.stTextInput input:focus, .stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #0055cc !important;
+    box-shadow: 0 0 0 2px rgba(0,85,204,0.15) !important;
+}
+
+/* ── Form labels ── */
+.stTextInput label, .stNumberInput label, .stTextArea label,
+.stDateInput label, .stSelectbox label, .stMultiSelect label,
+.stCheckbox label, .stRadio label, .stSlider label {
+    color: #1a2236 !important;
+    font-weight: 500;
+}
+
+/* ── Selectbox ── */
+[data-baseweb="select"] div,
+[data-baseweb="select"] span,
+[data-baseweb="select"] input {
+    color: #1a2236 !important;
+    background-color: #ffffff !important;
+}
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] div {
     color: #1a2236 !important;
 }
 
@@ -136,30 +184,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 [data-testid="stDataFrame"] * { color: #1a2236 !important; }
 
-/* ── Select boxes, inputs ── */
-.stSelectbox label, .stTextInput label, .stNumberInput label,
-.stDateInput label, .stTextArea label, .stCheckbox label,
-.stRadio label, .stMultiSelect label {
-    color: #1a2236 !important;
-    font-weight: 500;
-}
 
-.stTextInput input, .stNumberInput input, .stTextArea textarea,
-.stDateInput input {
-    background: #ffffff !important;
-    border: 1px solid #b0c4de !important;
-    color: #1a2236 !important;
-    border-radius: 6px;
-}
-.stTextInput input:focus, .stNumberInput input:focus,
-.stTextArea textarea:focus {
-    border-color: #0055cc !important;
-    box-shadow: 0 0 0 2px rgba(0,85,204,0.15) !important;
-}
-
-/* Selectbox text */
-[data-baseweb="select"] * { color: #1a2236 !important; }
-[data-baseweb="select"] [data-testid="stMarkdownContainer"] { color: #1a2236 !important; }
 
 /* ── Expander ── */
 .streamlit-expanderHeader {
@@ -482,8 +507,8 @@ def render_sidebar():
     with st.sidebar:
         st.markdown("""
         <div style="padding: 20px 0 30px 0; text-align:center;">
-            <div class="logo-text">⛴ Left Angle</div>
-            <div class="logo-sub">Marine Batch Scheduler</div>
+            <div style="font-family:'Space Mono',monospace; font-size:1.3rem; font-weight:700; color:#00aaff !important; letter-spacing:-0.02em;">⛴ Left Angle</div>
+            <div style="font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:#8899bb !important;">Marine Batch Scheduler</div>
         </div>
         """, unsafe_allow_html=True)
         nav = st.radio("Navigation",
@@ -495,11 +520,11 @@ def render_sidebar():
         voyages = d["voyages"]
         active = [v for v in voyages.values() if v.get("status") != "Complete"]
         st.markdown(f"""
-        <div style="padding:10px; font-size:0.75rem;">
+        <div style="padding:10px; font-size:0.75rem; color:#c8d4e8 !important;">
             <div style="margin-bottom:6px; color:#8899bb; letter-spacing:0.08em; text-transform:uppercase;">Fleet Status</div>
-            <div style="color:#c8d4e8;">Active: <span style="color:#00aaff; font-weight:600;">{len(active)}</span></div>
-            <div style="color:#c8d4e8;">Total Voyages: <span style="color:#c8d4e8;">{len(voyages)}</span></div>
-            <div style="color:#c8d4e8;">Customers: <span style="color:#c8d4e8;">{len(d['customers'])}</span></div>
+            <div style="color:#c8d4e8 !important;">Active: <span style="color:#00aaff !important; font-weight:600;">{len(active)}</span></div>
+            <div style="color:#c8d4e8 !important;">Total Voyages: <span style="color:#c8d4e8 !important;">{len(voyages)}</span></div>
+            <div style="color:#c8d4e8 !important;">Customers: <span style="color:#c8d4e8 !important;">{len(d['customers'])}</span></div>
         </div>
         """, unsafe_allow_html=True)
     return nav
