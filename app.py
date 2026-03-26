@@ -18,10 +18,19 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+    color: #1a2236;
+}
 
 /* ── White background ── */
 .stApp { background: #f5f7fa; color: #1a2236; }
+
+/* Force dark text everywhere on white bg */
+.stApp p, .stApp span, .stApp div, .stApp label,
+.stApp li, .stApp td, .stApp th {
+    color: #1a2236;
+}
 
 /* ── Sidebar ── */
 [data-testid="stSidebar"] {
@@ -37,7 +46,16 @@ html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
 [data-testid="stSidebar"] hr { border-color: #2e3f5c !important; }
 
 /* ── Headers ── */
-h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !important; }
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace !important;
+    color: #0d1a2e !important;
+}
+
+/* ── Streamlit native text elements ── */
+.stMarkdown, .stMarkdown p, .stMarkdown span,
+.stMarkdown li, .stMarkdown strong, .stMarkdown em {
+    color: #1a2236 !important;
+}
 
 /* ── Metric cards ── */
 [data-testid="stMetric"] {
@@ -47,8 +65,17 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     padding: 16px 20px !important;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-[data-testid="stMetricLabel"] { color: #5a7aaa !important; font-size: 0.75rem !important; text-transform: uppercase; letter-spacing: 0.06em; }
-[data-testid="stMetricValue"] { color: #0044cc !important; font-family: 'Space Mono', monospace !important; }
+[data-testid="stMetricLabel"] {
+    color: #3a5a8a !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+[data-testid="stMetricValue"] {
+    color: #0033aa !important;
+    font-family: 'Space Mono', monospace !important;
+}
+[data-testid="stMetricDelta"] { color: #1a6e3a !important; }
 
 /* ── Buttons ── */
 .stButton > button {
@@ -63,7 +90,11 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     padding: 8px 18px;
     transition: all 0.2s;
 }
-.stButton > button:hover { background: linear-gradient(135deg, #0077ee, #0055cc); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,80,200,0.25); }
+.stButton > button:hover {
+    background: linear-gradient(135deg, #0077ee, #0055cc);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,80,200,0.25);
+}
 
 /* ── Right Angle push button ── */
 .ra-btn > button {
@@ -71,34 +102,115 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     font-size: 0.8rem !important;
     padding: 10px 22px !important;
 }
-.ra-btn > button:hover { background: linear-gradient(135deg, #008844, #006633) !important; }
+.ra-btn > button:hover {
+    background: linear-gradient(135deg, #008844, #006633) !important;
+}
 
 /* ── Tabs ── */
-.stTabs [data-baseweb="tab-list"] { background: #eef1f7; border-bottom: 2px solid #dde4f0; gap: 4px; border-radius: 8px 8px 0 0; }
-.stTabs [data-baseweb="tab"] { background: transparent; color: #5a7aaa; font-family: 'Space Mono', monospace; font-size: 0.73rem; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 6px 6px 0 0; }
-.stTabs [aria-selected="true"] { background: #ffffff !important; color: #0044cc !important; border-bottom: 2px solid #0044cc !important; }
+.stTabs [data-baseweb="tab-list"] {
+    background: #eef1f7;
+    border-bottom: 2px solid #dde4f0;
+    gap: 4px;
+    border-radius: 8px 8px 0 0;
+}
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    color: #3a5a8a !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 6px 6px 0 0;
+}
+.stTabs [aria-selected="true"] {
+    background: #ffffff !important;
+    color: #0033aa !important;
+    border-bottom: 2px solid #0033aa !important;
+}
 
 /* ── Dataframe ── */
-[data-testid="stDataFrame"] { border: 1px solid #dde4f0; border-radius: 8px; background: white; }
+[data-testid="stDataFrame"] {
+    border: 1px solid #dde4f0;
+    border-radius: 8px;
+    background: white;
+}
+[data-testid="stDataFrame"] * { color: #1a2236 !important; }
 
-/* ── Inputs ── */
-.stTextInput input, .stNumberInput input, .stSelectbox select, .stDateInput input {
+/* ── Select boxes, inputs ── */
+.stSelectbox label, .stTextInput label, .stNumberInput label,
+.stDateInput label, .stTextArea label, .stCheckbox label,
+.stRadio label, .stMultiSelect label {
+    color: #1a2236 !important;
+    font-weight: 500;
+}
+
+.stTextInput input, .stNumberInput input, .stTextArea textarea,
+.stDateInput input {
     background: #ffffff !important;
-    border: 1px solid #c8d4e8 !important;
+    border: 1px solid #b0c4de !important;
     color: #1a2236 !important;
     border-radius: 6px;
 }
-.stTextInput input:focus, .stNumberInput input:focus { border-color: #0055cc !important; box-shadow: 0 0 0 2px rgba(0,85,204,0.15) !important; }
+.stTextInput input:focus, .stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #0055cc !important;
+    box-shadow: 0 0 0 2px rgba(0,85,204,0.15) !important;
+}
+
+/* Selectbox text */
+[data-baseweb="select"] * { color: #1a2236 !important; }
+[data-baseweb="select"] [data-testid="stMarkdownContainer"] { color: #1a2236 !important; }
+
+/* ── Expander ── */
+.streamlit-expanderHeader {
+    background: #eef1f7 !important;
+    border: 1px solid #dde4f0 !important;
+    border-radius: 6px !important;
+    color: #1a2236 !important;
+    font-family: 'Space Mono', monospace !important;
+    font-size: 0.75rem !important;
+}
+.streamlit-expanderHeader p { color: #1a2236 !important; }
+[data-testid="stExpander"] summary { color: #1a2236 !important; }
+[data-testid="stExpander"] summary * { color: #1a2236 !important; }
+
+/* ── Forms ── */
+[data-testid="stForm"] {
+    background: #ffffff;
+    border: 1px solid #dde4f0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* ── Info / warning / success / error boxes (native) ── */
+[data-testid="stAlert"] { color: #1a2236 !important; }
+[data-testid="stAlert"] p { color: #1a2236 !important; }
+.stAlert p { color: #1a2236 !important; }
+
+/* ── Progress bar ── */
+.stProgress > div > div {
+    background: linear-gradient(90deg, #0044cc, #0099ff);
+    border-radius: 4px;
+}
 
 /* ── Status badges ── */
-.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-family: 'Space Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
-.badge-planned    { background: #e8f0ff; color: #0044cc; border: 1px solid #aac0ee; }
-.badge-loading    { background: #e6f9ee; color: #007733; border: 1px solid #88ccaa; }
-.badge-in-transit { background: #fff8e6; color: #aa6600; border: 1px solid #ddbb66; }
-.badge-offloading { background: #fff0f3; color: #cc2244; border: 1px solid #ee99aa; }
-.badge-complete   { background: #f0f2f5; color: #4466aa; border: 1px solid #aabbcc; }
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.badge-planned    { background: #e8f0ff; color: #0033aa; border: 1px solid #aac0ee; }
+.badge-loading    { background: #e6f9ee; color: #005522; border: 1px solid #88ccaa; }
+.badge-in-transit { background: #fff8e6; color: #7a5500; border: 1px solid #ddbb66; }
+.badge-offloading { background: #fff0f3; color: #990033; border: 1px solid #ee99aa; }
+.badge-complete   { background: #eef0f5; color: #334466; border: 1px solid #aabbcc; }
 
-/* ── Cards ── */
+/* ── Vessel cards ── */
 .vessel-card {
     background: #ffffff;
     border: 1px solid #dde4f0;
@@ -107,19 +219,25 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     margin-bottom: 12px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     transition: border-color 0.2s, box-shadow 0.2s;
+    color: #1a2236;
 }
 .vessel-card:hover { border-color: #0055cc; box-shadow: 0 4px 16px rgba(0,85,204,0.1); }
+.vessel-card * { color: #1a2236; }
 
+/* ── Diversion card ── */
 .diversion-card {
-    background: #fff8e6;
-    border: 1px solid #f0d080;
-    border-left: 4px solid #dd9900;
+    background: #fffbf0;
+    border: 1px solid #e8cc80;
+    border-left: 4px solid #cc9900;
     border-radius: 6px;
     padding: 10px 14px;
     margin: 6px 0;
     font-size: 0.85rem;
+    color: #3a2a00;
 }
+.diversion-card * { color: #3a2a00; }
 
+/* ── RA push card ── */
 .ra-push-card {
     background: #f0fff6;
     border: 1px solid #88ddaa;
@@ -127,12 +245,10 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     border-radius: 8px;
     padding: 16px 20px;
     margin: 12px 0;
+    color: #003322;
 }
-.ra-push-card.sent {
-    background: #e8f5ee;
-    border-color: #00aa55;
-    opacity: 0.85;
-}
+.ra-push-card * { color: #003322; }
+.ra-push-card.sent { background: #e8f5ee; border-color: #00aa55; opacity: 0.9; }
 
 /* ── Section headers ── */
 .section-header {
@@ -140,34 +256,82 @@ h1, h2, h3 { font-family: 'Space Mono', monospace !important; color: #0d1a2e !im
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #7a90b8;
+    color: #3a5a8a;
     border-bottom: 1px solid #dde4f0;
     padding-bottom: 8px;
     margin-bottom: 16px;
 }
 
-/* ── Alerts ── */
-.alert-warning { background: #fffbea; border-left: 3px solid #f0aa00; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 8px 0; color: #7a5500; }
-.alert-info    { background: #eef5ff; border-left: 3px solid #0077ee; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 8px 0; color: #003388; }
-.alert-success { background: #eefff5; border-left: 3px solid #00cc66; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 8px 0; color: #005522; }
-.alert-error   { background: #fff0f3; border-left: 3px solid #ee2244; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 8px 0; color: #880022; }
-
-/* ── Expanders ── */
-.streamlit-expanderHeader {
-    background: #f0f3f9 !important;
-    border: 1px solid #dde4f0 !important;
-    border-radius: 6px !important;
-    color: #3a5a88 !important;
-    font-family: 'Space Mono', monospace !important;
-    font-size: 0.75rem !important;
+/* ── Alert custom boxes ── */
+.alert-warning {
+    background: #fffbea;
+    border-left: 3px solid #cc9900;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0;
+    color: #5a3a00;
+}
+.alert-info {
+    background: #eef5ff;
+    border-left: 3px solid #0055cc;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0;
+    color: #002266;
+}
+.alert-success {
+    background: #eefff5;
+    border-left: 3px solid #00aa55;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0;
+    color: #003322;
+}
+.alert-error {
+    background: #fff0f3;
+    border-left: 3px solid #cc2244;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0;
+    color: #660011;
 }
 
-/* ── Progress ── */
-.stProgress > div > div { background: linear-gradient(90deg, #0044cc, #0099ff); border-radius: 4px; }
-
 /* ── Logo ── */
-.logo-text { font-family: 'Space Mono', monospace; font-size: 1.3rem; font-weight: 700; color: #00aaff; letter-spacing: -0.02em; }
-.logo-sub  { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5577aa; }
+.logo-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00aaff;
+    letter-spacing: -0.02em;
+}
+.logo-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8899bb;
+}
+
+/* ── Checkbox text ── */
+.stCheckbox span { color: #1a2236 !important; }
+
+/* ── Download button ── */
+.stDownloadButton > button {
+    background: #eef1f7 !important;
+    color: #1a2236 !important;
+    border: 1px solid #b0c4de !important;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+}
+.stDownloadButton > button:hover {
+    background: #dde6f5 !important;
+    border-color: #0055cc !important;
+}
+
+/* ── Column container text ── */
+[data-testid="column"] { color: #1a2236; }
+
+/* ── Balloons etc keep white fine ── */
 </style>
 """, unsafe_allow_html=True)
 
@@ -257,7 +421,6 @@ def days_until(date_str):
         return 9999
 
 def build_ra_payload(vid, voyage, d):
-    """Build a structured Right Angle export payload."""
     lots_out = []
     for lot in voyage.get("lots", []):
         cust = d["customers"].get(lot.get("customer_id", ""), {})
@@ -333,10 +496,10 @@ def render_sidebar():
         active = [v for v in voyages.values() if v.get("status") != "Complete"]
         st.markdown(f"""
         <div style="padding:10px; font-size:0.75rem;">
-            <div style="margin-bottom:6px; color:#5577aa; letter-spacing:0.08em; text-transform:uppercase;">Fleet Status</div>
-            <div style="color:#aabbcc;">Active: <span style="color:#00aaff; font-weight:600;">{len(active)}</span></div>
-            <div style="color:#aabbcc;">Total Voyages: <span style="color:#aabbcc;">{len(voyages)}</span></div>
-            <div style="color:#aabbcc;">Customers: <span style="color:#aabbcc;">{len(d['customers'])}</span></div>
+            <div style="margin-bottom:6px; color:#8899bb; letter-spacing:0.08em; text-transform:uppercase;">Fleet Status</div>
+            <div style="color:#c8d4e8;">Active: <span style="color:#00aaff; font-weight:600;">{len(active)}</span></div>
+            <div style="color:#c8d4e8;">Total Voyages: <span style="color:#c8d4e8;">{len(voyages)}</span></div>
+            <div style="color:#c8d4e8;">Customers: <span style="color:#c8d4e8;">{len(d['customers'])}</span></div>
         </div>
         """, unsafe_allow_html=True)
     return nav
@@ -411,8 +574,8 @@ def page_dashboard():
             marker_colors=[colors.get(k,"#888") for k in sc], hole=0.55,
             textfont=dict(family="Space Mono", size=11)))
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#5a7aaa", showlegend=True, margin=dict(l=10,r=10,t=10,b=10), height=260,
-            legend=dict(font=dict(family="Space Mono", size=10)))
+            font_color="#1a2236", showlegend=True, margin=dict(l=10,r=10,t=10,b=10), height=260,
+            legend=dict(font=dict(family="Space Mono", size=10, color="#1a2236")))
         st.plotly_chart(fig, use_container_width=True)
     with col2:
         st.markdown('<div class="section-header">Upcoming Offloads (30 Days)</div>', unsafe_allow_html=True)
@@ -428,10 +591,11 @@ def page_dashboard():
             fig2 = go.Figure(go.Bar(x=uf["Vessel"], y=uf["Days"],
                 marker_color=["#ee2244" if d < 0 else "#f0aa00" if d <= 3 else "#0055cc" for d in uf["Days"]],
                 text=[f"{d}d" for d in uf["Days"]], textposition="outside",
-                textfont=dict(family="Space Mono", size=10, color="#5a7aaa")))
+                textfont=dict(family="Space Mono", size=10, color="#1a2236")))
             fig2.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#5a7aaa", yaxis=dict(title="Days", gridcolor="#e0e6f0"),
-                xaxis=dict(gridcolor="#e0e6f0"), margin=dict(l=10,r=10,t=10,b=10), height=260)
+                font_color="#1a2236", yaxis=dict(title="Days", gridcolor="#dde4f0", color="#1a2236"),
+                xaxis=dict(gridcolor="#dde4f0", color="#1a2236"),
+                margin=dict(l=10,r=10,t=10,b=10), height=260)
             st.plotly_chart(fig2, use_container_width=True)
 
 
@@ -459,26 +623,26 @@ def page_voyages():
 
         s = compute_voyage_summary(v)
         days = days_until(v.get("eta_offload",""))
-        days_label = f"{days}d" if days >= 0 else f"<span style='color:#ee2244'>{days}d OVERDUE</span>"
+        days_label = f"{days}d" if days >= 0 else f"<span style='color:#cc2244; font-weight:700;'>{days}d OVERDUE</span>"
 
         with st.container():
             st.markdown(f"""
             <div class="vessel-card">
               <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                 <div>
-                  <span style="font-family:'Space Mono',monospace; font-size:1.05rem; color:#0d1a2e;">
+                  <span style="font-family:'Space Mono',monospace; font-size:1.05rem; color:#0d1a2e; font-weight:700;">
                     {v.get('vessel_name','Unnamed')}
                   </span>
-                  <span style="color:#7a90b8; font-size:0.8rem; margin-left:10px;">{v.get('voyage_ref','—')}</span>
+                  <span style="color:#3a5a8a; font-size:0.8rem; margin-left:10px;">{v.get('voyage_ref','—')}</span>
                 </div>
                 <div>{status_badge(v.get('status','Planned'))}</div>
               </div>
-              <div style="display:flex; gap:24px; margin-top:12px; font-size:0.83rem; color:#5a7aaa; flex-wrap:wrap;">
-                <div>📍 <b style="color:#1a2236">{v.get('origin_port','—')}</b> → <b style="color:#1a2236">{v.get('dest_port','—')}</b></div>
-                <div>⚓ ETA: <b style="color:#1a2236">{v.get('eta_offload','—')}</b> ({days_label})</div>
-                <div>📦 Lots: <b style="color:#1a2236">{len(v.get('lots',[]))}</b></div>
-                <div>⚖️ <b style="color:#1a2236">{s['total_qty']:,.0f}</b> units planned</div>
-                <div>💰 <b style="color:#1a2236">${s['total_value']:,.0f}</b></div>
+              <div style="display:flex; gap:24px; margin-top:12px; font-size:0.83rem; color:#3a5a8a; flex-wrap:wrap;">
+                <div>📍 <b style="color:#0d1a2e;">{v.get('origin_port','—')}</b> → <b style="color:#0d1a2e;">{v.get('dest_port','—')}</b></div>
+                <div>⚓ ETA: <b style="color:#0d1a2e;">{v.get('eta_offload','—')}</b> ({days_label})</div>
+                <div>📦 Lots: <b style="color:#0d1a2e;">{len(v.get('lots',[]))}</b></div>
+                <div>⚖️ <b style="color:#0d1a2e;">{s['total_qty']:,.0f}</b> units planned</div>
+                <div>💰 <b style="color:#0d1a2e;">${s['total_value']:,.0f}</b></div>
               </div>
             </div>
             """, unsafe_allow_html=True)
@@ -523,46 +687,43 @@ def page_voyages():
                 st.rerun()
 
 
-# ── VOYAGE DETAIL (with full diversion breakdown + Right Angle push) ──────────
+# ── VOYAGE DETAIL ─────────────────────────────────────────────────────────────
 def render_voyage_detail(vid, v):
     st.markdown("---")
     d = st.session_state.data
     lots = v.get("lots", [])
 
-    # ── Summary metrics ──
     s = compute_voyage_summary(v)
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Planned", f"{s['total_qty']:,.0f}")
+    c1.metric("Planned",   f"{s['total_qty']:,.0f}")
     c2.metric("Offloaded", f"{s['offloaded_qty']:,.0f}")
-    c3.metric("Diverted", f"{s['diverted_qty']:,.0f}")
+    c3.metric("Diverted",  f"{s['diverted_qty']:,.0f}")
     c4.metric("Remaining", f"{s['remaining_qty']:,.0f}")
     st.markdown("<br>", unsafe_allow_html=True)
 
     if not lots:
         st.info("No lots assigned.")
     else:
-        # ── Lot table ──
         st.markdown('<div class="section-header">Lots & Batch Summary</div>', unsafe_allow_html=True)
         rows = []
         for lot in lots:
             cust = d["customers"].get(lot.get("customer_id",""), {})
             prod = d["products"].get(lot.get("product_id",""), {})
             rows.append({
-                "Lot #":         lot.get("lot_no","—"),
-                "Deal Ref":      lot.get("deal_ref","—"),
-                "Customer":      cust.get("name","—"),
-                "Product":       prod.get("name","—"),
-                "Unit":          prod.get("unit","—"),
-                "Planned":       f"{lot.get('qty_planned',0):,.2f}",
-                "Confirmed":     f"{lot.get('qty_confirmed',0):,.2f}",
-                "Offloaded":     f"{lot.get('qty_offloaded',0):,.2f}",
-                "Diverted":      f"{lot.get('qty_diverted',0):,.2f}",
-                "Price/Unit":    f"${lot.get('price_per_unit',0):,.4f}",
-                "Lot Status":    lot.get("status","Planned"),
+                "Lot #":      lot.get("lot_no","—"),
+                "Deal Ref":   lot.get("deal_ref","—"),
+                "Customer":   cust.get("name","—"),
+                "Product":    prod.get("name","—"),
+                "Unit":       prod.get("unit","—"),
+                "Planned":    f"{lot.get('qty_planned',0):,.2f}",
+                "Confirmed":  f"{lot.get('qty_confirmed',0):,.2f}",
+                "Offloaded":  f"{lot.get('qty_offloaded',0):,.2f}",
+                "Diverted":   f"{lot.get('qty_diverted',0):,.2f}",
+                "Price/Unit": f"${lot.get('price_per_unit',0):,.4f}",
+                "Lot Status": lot.get("status","Planned"),
             })
         st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
-        # ── Diversion breakdown ──
         any_divs = any(lot.get("diversions") for lot in lots)
         if any_divs:
             st.markdown("<br>", unsafe_allow_html=True)
@@ -574,40 +735,38 @@ def render_voyage_detail(vid, v):
                 prod = d["products"].get(lot.get("product_id",""), {})
                 st.markdown(f"**{lot.get('lot_no')}** — {prod.get('name','?')} | Original customer: **{cust.get('name','?')}** | Deal: `{lot.get('deal_ref','?')}`")
                 for dv in lot["diversions"]:
-                    tc   = d["customers"].get(dv.get("to_customer_id",""), {})
-                    qty  = dv.get("qty", 0)
-                    unit = prod.get("unit","BBL")
-                    deal = dv.get("new_deal_ref","") or "—"
-                    dt   = dv.get("date","—")
-                    rsn  = dv.get("reason","")
-                    price= dv.get("new_price", lot.get("price_per_unit",0))
-                    val  = qty * price
+                    tc    = d["customers"].get(dv.get("to_customer_id",""), {})
+                    qty   = dv.get("qty", 0)
+                    unit  = prod.get("unit","BBL")
+                    deal  = dv.get("new_deal_ref","") or "—"
+                    dt    = dv.get("date","—")
+                    rsn   = dv.get("reason","")
+                    price = dv.get("new_price", lot.get("price_per_unit",0))
+                    val   = qty * price
                     st.markdown(f"""
                     <div class="diversion-card">
                       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <div>
-                          <span style="font-size:0.8rem; color:#886600;">🔀 Diverted to:</span>
+                          <span style="font-size:0.8rem; color:#7a5500;">🔀 Diverted to:</span>
                           <strong style="color:#1a2236; margin-left:6px;">{tc.get('name','?')}</strong>
                         </div>
-                        <div style="font-family:'Space Mono',monospace; font-size:0.88rem; color:#0044cc;">
+                        <div style="font-family:'Space Mono',monospace; font-size:0.88rem; color:#003388;">
                           {qty:,.2f} {unit}
                         </div>
                       </div>
-                      <div style="display:flex; gap:20px; margin-top:8px; font-size:0.78rem; color:#7a6600; flex-wrap:wrap;">
+                      <div style="display:flex; gap:20px; margin-top:8px; font-size:0.78rem; color:#5a4400; flex-wrap:wrap;">
                         <div>📋 New Deal: <strong style="color:#1a2236;">{deal}</strong></div>
                         <div>📅 Date: <strong style="color:#1a2236;">{dt}</strong></div>
                         <div>💰 Price/Unit: <strong style="color:#1a2236;">${price:,.4f}</strong></div>
                         <div>💵 Value: <strong style="color:#1a2236;">${val:,.2f}</strong></div>
                       </div>
-                      <div style="margin-top:6px; font-size:0.78rem; color:#997700;">
+                      <div style="margin-top:6px; font-size:0.78rem; color:#6a5000;">
                         📝 Reason: {rsn}
                       </div>
                     </div>
                     """, unsafe_allow_html=True)
                 st.markdown("")
 
-        # ── Full diversion table for export ──
-        if any_divs:
             with st.expander("📊 Full Diversion Table (Exportable)"):
                 drows = []
                 for lot in lots:
@@ -618,18 +777,18 @@ def render_voyage_detail(vid, v):
                     for dv in lot["diversions"]:
                         tc = d["customers"].get(dv.get("to_customer_id",""), {})
                         drows.append({
-                            "Lot #":          lot.get("lot_no"),
-                            "Original Deal":  lot.get("deal_ref","—"),
-                            "New Deal Ref":   dv.get("new_deal_ref","—"),
-                            "From Customer":  orig_cust.get("name","—"),
-                            "To Customer":    tc.get("name","—"),
-                            "Product":        prod.get("name","—"),
-                            "Qty Diverted":   f"{dv.get('qty',0):,.2f}",
-                            "Unit":           prod.get("unit","BBL"),
-                            "Price/Unit":     f"${dv.get('new_price',0):,.4f}",
-                            "Value":          f"${dv.get('qty',0)*dv.get('new_price',0):,.2f}",
-                            "Date":           dv.get("date","—"),
-                            "Reason":         dv.get("reason","—"),
+                            "Lot #":         lot.get("lot_no"),
+                            "Original Deal": lot.get("deal_ref","—"),
+                            "New Deal Ref":  dv.get("new_deal_ref","—"),
+                            "From Customer": orig_cust.get("name","—"),
+                            "To Customer":   tc.get("name","—"),
+                            "Product":       prod.get("name","—"),
+                            "Qty Diverted":  f"{dv.get('qty',0):,.2f}",
+                            "Unit":          prod.get("unit","BBL"),
+                            "Price/Unit":    f"${dv.get('new_price',0):,.4f}",
+                            "Value":         f"${dv.get('qty',0)*dv.get('new_price',0):,.2f}",
+                            "Date":          dv.get("date","—"),
+                            "Reason":        dv.get("reason","—"),
                         })
                 st.dataframe(pd.DataFrame(drows), use_container_width=True, hide_index=True)
 
@@ -640,7 +799,6 @@ def render_voyage_detail(vid, v):
     if v.get("status") != "Complete":
         st.markdown('<div class="alert-info">ℹ️ The <b>Push to Right Angle</b> button becomes available once the voyage is marked <b>Complete</b> and all details are finalized.</div>', unsafe_allow_html=True)
     else:
-        # Check if already pushed
         ra_pushes = st.session_state.data.get("ra_pushes", [])
         prior_push = next((p for p in ra_pushes if p.get("voyage_id") == vid), None)
 
@@ -649,15 +807,15 @@ def render_voyage_detail(vid, v):
             <div class="ra-push-card sent">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
                 <span style="font-size:1.2rem;">✅</span>
-                <span style="font-family:'Space Mono',monospace; font-size:0.85rem; color:#006633; font-weight:700;">
+                <span style="font-family:'Space Mono',monospace; font-size:0.85rem; color:#004422; font-weight:700;">
                   PUSHED TO RIGHT ANGLE
                 </span>
               </div>
-              <div style="font-size:0.8rem; color:#338855;">
-                Sent: <strong>{prior_push.get('pushed_at','?')}</strong> &nbsp;|&nbsp;
-                Push ID: <code>{prior_push.get('push_id','?')}</code> &nbsp;|&nbsp;
-                Lots: <strong>{prior_push.get('lot_count',0)}</strong> &nbsp;|&nbsp;
-                Total Vol: <strong>{prior_push.get('total_qty',0):,.0f} units</strong>
+              <div style="font-size:0.8rem; color:#1a4433;">
+                Sent: <strong style="color:#003322;">{prior_push.get('pushed_at','?')}</strong> &nbsp;|&nbsp;
+                Push ID: <code style="color:#003322; background:#d0f0e0; padding:1px 5px; border-radius:3px;">{prior_push.get('push_id','?')}</code> &nbsp;|&nbsp;
+                Lots: <strong style="color:#003322;">{prior_push.get('lot_count',0)}</strong> &nbsp;|&nbsp;
+                Total Vol: <strong style="color:#003322;">{prior_push.get('total_qty',0):,.0f} units</strong>
               </div>
             </div>
             """, unsafe_allow_html=True)
@@ -678,10 +836,10 @@ def render_voyage_detail(vid, v):
         else:
             st.markdown(f"""
             <div class="ra-push-card">
-              <div style="font-family:'Space Mono',monospace; font-size:0.88rem; color:#006633; font-weight:700; margin-bottom:8px;">
+              <div style="font-family:'Space Mono',monospace; font-size:0.88rem; color:#004422; font-weight:700; margin-bottom:8px;">
                 ✅ Voyage Complete — Ready to Push
               </div>
-              <div style="font-size:0.82rem; color:#338855;">
+              <div style="font-size:0.82rem; color:#1a4433;">
                 This will finalize and export all lot, quantity, and diversion data to Right Angle.
                 The voyage details will be locked once pushed.
               </div>
@@ -723,7 +881,6 @@ def execute_ra_push(vid, voyage, d, is_repush=False):
         "payload":    payload,
     }
     d.setdefault("ra_pushes", [])
-    # Remove prior push for same voyage if re-pushing
     d["ra_pushes"] = [p for p in d["ra_pushes"] if p.get("voyage_id") != vid]
     d["ra_pushes"].append(push_record)
     save_data(d)
@@ -858,11 +1015,11 @@ def page_lot_management():
                             deal = dv.get("new_deal_ref","—") or "—"
                             st.markdown(f"""
                             <div class="diversion-card">
-                              🔀 <strong>{dv.get('qty',0):,.2f} {prod.get('unit','BBL')}</strong>
-                              → <strong>{tc.get('name','?')}</strong> &nbsp;|&nbsp;
-                              Deal: <code>{deal}</code> &nbsp;|&nbsp;
-                              {dv.get('date','?')} &nbsp;|&nbsp;
-                              <em>{dv.get('reason','')}</em>
+                              🔀 <strong style="color:#1a2236;">{dv.get('qty',0):,.2f} {prod.get('unit','BBL')}</strong>
+                              → <strong style="color:#1a2236;">{tc.get('name','?')}</strong> &nbsp;|&nbsp;
+                              Deal: <code style="color:#003388; background:#e8eeff; padding:1px 4px; border-radius:3px;">{deal}</code> &nbsp;|&nbsp;
+                              <span style="color:#5a4400;">{dv.get('date','?')}</span> &nbsp;|&nbsp;
+                              <em style="color:#5a4400;">{dv.get('reason','')}</em>
                             </div>
                             """, unsafe_allow_html=True)
                     if lot.get("history"):
@@ -989,9 +1146,9 @@ def page_diversion():
         return
     lot = lots[lot_idx]
 
-    orig_cust   = d["customers"].get(lot.get("customer_id",""), {})
-    prod        = d["products"].get(lot.get("product_id",""), {})
-    available   = max(0, lot.get("qty_planned",0) - lot.get("qty_offloaded",0) - lot.get("qty_diverted",0))
+    orig_cust = d["customers"].get(lot.get("customer_id",""), {})
+    prod      = d["products"].get(lot.get("product_id",""), {})
+    available = max(0, lot.get("qty_planned",0) - lot.get("qty_offloaded",0) - lot.get("qty_diverted",0))
 
     c1,c2,c3,c4 = st.columns(4)
     c1.metric("Original Customer", orig_cust.get("name","—"))
@@ -1026,15 +1183,15 @@ def page_diversion():
         else:
             dv_id = str(uuid.uuid4())
             dv_record = {
-                "diversion_id":   dv_id,
+                "diversion_id":     dv_id,
                 "from_customer_id": lot["customer_id"],
-                "to_customer_id": to_customer_id,
-                "qty":            divert_qty,
-                "date":           str(divert_date),
-                "reason":         divert_reason,
-                "new_deal_ref":   new_deal_ref,
-                "new_price":      new_price if new_price > 0 else lot.get("price_per_unit", 0),
-                "created_at":     datetime.now().isoformat(),
+                "to_customer_id":   to_customer_id,
+                "qty":              divert_qty,
+                "date":             str(divert_date),
+                "reason":           divert_reason,
+                "new_deal_ref":     new_deal_ref,
+                "new_price":        new_price if new_price > 0 else lot.get("price_per_unit", 0),
+                "created_at":       datetime.now().isoformat(),
             }
             lot.setdefault("diversions", []).append(dv_record)
             lot["qty_diverted"] = lot.get("qty_diverted", 0) + divert_qty
@@ -1047,7 +1204,7 @@ def page_diversion():
             save_voyage(selected_vid, voyage)
             log_audit("DIVERSION_EXECUTED", f"{voyage['voyage_ref']} — {lot['lot_no']} — {divert_qty:,.2f} BBL → {other_custs[to_customer_id]}")
             st.success(f"✅ Diversion complete: {divert_qty:,.2f} BBL → {other_custs[to_customer_id]}")
-            st.markdown(f'<div class="alert-success">Diversion ID: <code>{dv_id}</code></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="alert-success">Diversion ID: <code style="color:#003322; background:#d0f0e0; padding:1px 5px; border-radius:3px;">{dv_id}</code></div>', unsafe_allow_html=True)
             st.rerun()
 
     if lot.get("diversions"):
@@ -1106,7 +1263,9 @@ def page_analytics():
             fig = px.bar(grp, x="product", y="qty_planned", color_discrete_sequence=["#0055cc"],
                           labels={"qty_planned":"Planned BBL","product":"Product"})
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                               font_color="#5a7aaa", height=300, xaxis=dict(gridcolor="#e0e6f0"), yaxis=dict(gridcolor="#e0e6f0"))
+                               font_color="#1a2236", height=300,
+                               xaxis=dict(gridcolor="#dde4f0", color="#1a2236"),
+                               yaxis=dict(gridcolor="#dde4f0", color="#1a2236"))
             st.plotly_chart(fig, use_container_width=True)
         with c2:
             st.markdown('<div class="section-header">Offload Performance (%)</div>', unsafe_allow_html=True)
@@ -1116,7 +1275,9 @@ def page_analytics():
             fig2 = px.bar(grp2, x="voyage_ref", y="pct", color_discrete_sequence=["#00aa55"],
                            labels={"pct":"% Offloaded","voyage_ref":"Voyage"}, range_y=[0,110])
             fig2.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                                font_color="#5a7aaa", height=300, xaxis=dict(gridcolor="#e0e6f0"), yaxis=dict(gridcolor="#e0e6f0"))
+                                font_color="#1a2236", height=300,
+                                xaxis=dict(gridcolor="#dde4f0", color="#1a2236"),
+                                yaxis=dict(gridcolor="#dde4f0", color="#1a2236"))
             st.plotly_chart(fig2, use_container_width=True)
 
     with tab2:
@@ -1126,7 +1287,10 @@ def page_analytics():
         fig3.add_trace(go.Bar(name="Planned",   x=cgrp["customer"], y=cgrp["qty_planned"],   marker_color="#0055cc"))
         fig3.add_trace(go.Bar(name="Offloaded", x=cgrp["customer"], y=cgrp["qty_offloaded"], marker_color="#00aa55"))
         fig3.update_layout(barmode="group", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#5a7aaa", height=320, xaxis=dict(gridcolor="#e0e6f0"), yaxis=dict(gridcolor="#e0e6f0"))
+            font_color="#1a2236", height=320,
+            xaxis=dict(gridcolor="#dde4f0", color="#1a2236"),
+            yaxis=dict(gridcolor="#dde4f0", color="#1a2236"),
+            legend=dict(font=dict(color="#1a2236")))
         st.plotly_chart(fig3, use_container_width=True)
 
     with tab3:
@@ -1141,18 +1305,18 @@ def page_analytics():
                 for dv in lot["diversions"]:
                     tc = d["customers"].get(dv.get("to_customer_id",""), {})
                     drows.append({
-                        "Voyage": v.get("voyage_ref"),
-                        "Lot":    lot.get("lot_no"),
-                        "Product": prod.get("name","—"),
+                        "Voyage":        v.get("voyage_ref"),
+                        "Lot":           lot.get("lot_no"),
+                        "Product":       prod.get("name","—"),
                         "Original Deal": lot.get("deal_ref","—"),
                         "New Deal Ref":  dv.get("new_deal_ref","—"),
-                        "From": oc.get("name","—"),
-                        "To":   tc.get("name","—"),
-                        "Qty (BBL)": f"{dv.get('qty',0):,.2f}",
-                        "Price/BBL": f"${dv.get('new_price',0):,.4f}",
-                        "Value ($)": f"${dv.get('qty',0)*dv.get('new_price',0):,.2f}",
-                        "Date":   dv.get("date","—"),
-                        "Reason": dv.get("reason","—"),
+                        "From":          oc.get("name","—"),
+                        "To":            tc.get("name","—"),
+                        "Qty (BBL)":     f"{dv.get('qty',0):,.2f}",
+                        "Price/BBL":     f"${dv.get('new_price',0):,.4f}",
+                        "Value ($)":     f"${dv.get('qty',0)*dv.get('new_price',0):,.2f}",
+                        "Date":          dv.get("date","—"),
+                        "Reason":        dv.get("reason","—"),
                     })
         if drows:
             st.dataframe(pd.DataFrame(drows), use_container_width=True, hide_index=True)
@@ -1282,13 +1446,13 @@ def page_reference_data():
 def main():
     init_session()
     nav = render_sidebar()
-    if nav == "📊 Dashboard":         page_dashboard()
-    elif nav == "🚢 Voyages":         page_voyages()
-    elif nav == "➕ New Voyage":       page_new_voyage()
-    elif nav == "📦 Lot Management":  page_lot_management()
+    if nav == "📊 Dashboard":           page_dashboard()
+    elif nav == "🚢 Voyages":           page_voyages()
+    elif nav == "➕ New Voyage":         page_new_voyage()
+    elif nav == "📦 Lot Management":    page_lot_management()
     elif nav == "🔀 Product Diversion": page_diversion()
-    elif nav == "📈 Analytics":       page_analytics()
-    elif nav == "⚙️ Reference Data":  page_reference_data()
+    elif nav == "📈 Analytics":         page_analytics()
+    elif nav == "⚙️ Reference Data":    page_reference_data()
 
 if __name__ == "__main__":
     main()
